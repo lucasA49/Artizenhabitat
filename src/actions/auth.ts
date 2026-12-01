@@ -39,7 +39,16 @@ export async function login(_: LoginState, formData: FormData): Promise<LoginSta
     }
   }
 
-  const [user] = await db.select().from(users).where(eq(users.email, email)).limit(1);
+  let user: typeof users.$inferSelect | undefined;
+  try {
+    [user] = await db.select().from(users).where(eq(users.email, email)).limit(1);
+  } catch (error) {
+    console.error("[login] base de données inaccessible :", (error as Error).message);
+    return {
+      error: "Connexion à la base de données impossible. Vérifiez DATABASE_URL et que les tables sont créées.",
+      email,
+    };
+  }
   const valid = await bcrypt.compare(parsed.data.password, user?.passwordHash ?? DUMMY_HASH);
   if (!user || !valid) {
     // Ralentit les attaques par force brute sans jamais bloquer l'utilisateur
