@@ -1,9 +1,11 @@
 import "server-only";
-import { drizzle } from "drizzle-orm/mysql2";
+import { drizzle, type MySql2Database } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
 import * as schema from "./schema";
 
-const globalForDb = globalThis as unknown as { mysqlPool?: mysql.Pool };
+type Db = MySql2Database<typeof schema>;
+
+const globalForDb = globalThis as unknown as { mysqlPool?: mysql.Pool; drizzleDb?: Db };
 
 function createPool() {
   const url = process.env.DATABASE_URL;
@@ -19,7 +21,23 @@ function createPool() {
   });
 }
 
-const pool = globalForDb.mysqlPool ?? createPool();
-if (process.env.NODE_ENV !== "production") globalForDb.mysqlPool = pool;
+/**
+ * Connexion créée à la PREMIÈRE requête, pas au chargement du module :
+ * le build (`next build`) fonctionne même si la base n'est pas encore
+ * configurée ou joignable (les pages publiques se replient sur des listes vides).
+ */
+function getDb(): Db {
+  if (!globalForDb.drizzleDb) {
+    globalForDb.mysqlPool ??= createPool();
+    globalForDb.drizzleDb = drizzle(globalForDb.mysqlPool, { schema, mode: "default" });
+  }
+  return globalForDb.drizzleDb;
+}
 
-export const db = drizzle(pool, { schema, mode: "default" });
+export const db = new Proxy({} as Db, {
+  get(_target, prop) {
+    const instance = getDb();
+    const value = Reflect.get(instance, prop, instance);
+    return typeof value === "function" ? value.bind(instance) : value;
+  },
+});
