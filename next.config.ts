@@ -59,6 +59,10 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   experimental: {
+    // Hébergement mutualisé (Hostinger) : nombre de processus et mémoire limités.
+    // On compile dans un seul processus, sans workers parallèles.
+    cpus: 1,
+    webpackBuildWorker: false,
     serverActions: {
       // Anti-CSRF : seules les requêtes venant du domaine du site sont acceptées.
       // (utile derrière le proxy Hostinger s'il ne transmet pas x-forwarded-host)
@@ -86,14 +90,6 @@ const nextConfig: NextConfig = {
         ],
       },
     ];
-  },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
   },
 };
 
