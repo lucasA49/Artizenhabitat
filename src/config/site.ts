@@ -96,7 +96,7 @@ export const siteConfig = {
     /** N° ORIAS du prêteur, tel qu'indiqué par l'entreprise */
     orias: "07 008 346",
     /** N° ORIAS d'Artizen Habitat en tant qu'intermédiaire (à renseigner : obligatoire) */
-    intermediaryOrias: "",
+    intermediaryOrias: "26 013 020",
   },
   social: {
     twitter: "", // ex: "@artizenhabitat"
