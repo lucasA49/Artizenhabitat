@@ -141,7 +141,8 @@ export function organizationJsonLd() {
     ...(siteConfig.areaServed.length
       ? { areaServed: siteConfig.areaServed.map((name) => ({ "@type": "Place", name })) }
       : { areaServed: { "@type": "Country", name: "France" } }),
-    ...(legal.siret ? { taxID: legal.siret } : {}),
+    ...(legal.siret ? { taxID: legal.siret.replace(/\s/g, "") } : {}),
+    ...(legal.vat ? { vatID: legal.vat } : {}),
     ...(siteConfig.foundingDate ? { foundingDate: siteConfig.foundingDate } : {}),
     ...(sameAs.length ? { sameAs } : {}),
     knowsAbout: [

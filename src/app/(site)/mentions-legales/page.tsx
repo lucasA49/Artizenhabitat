@@ -20,9 +20,11 @@ export default function LegalPage() {
       <div className="container-site prose prose-lg max-w-3xl py-16 sm:py-20 prose-headings:font-display prose-headings:font-semibold prose-headings:tracking-tight">
         <h2>Éditeur du site</h2>
         <p>
-          {legal.companyName}
-          {addr && <><br />{addr}</>}
-          {legal.siret && <><br />SIRET : {legal.siret}</>}
+          {legal.companyName}, {legal.legalForm} au capital de {legal.capital}
+          {addr && <><br />Siège social : {addr}</>}
+          <br />RCS : {legal.rcs}
+          <br />SIRET : {legal.siret}
+          <br />N° de TVA intracommunautaire : {legal.vat}
           {contact.email && <><br />E-mail : {contact.email}</>}
           {contact.phone && <><br />Téléphone : {contact.phone}</>}
         </p>

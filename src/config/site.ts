@@ -57,7 +57,7 @@ export const siteConfig = {
   /** Lien de la fiche Google Business Profile (« Partager » → copier le lien) */
   googleBusinessUrl: "https://share.google/VyFC0dfElsoyYr3q6",
   /** Année de création, ex: "2019" */
-  foundingDate: "",
+  foundingDate: "2026-02-02",
   contact: {
     email: "",
     /** Affiché tel quel ; converti en +33 pour les données structurées */
@@ -75,8 +75,14 @@ export const siteConfig = {
   },
   legal: {
     companyName: "Artizen Habitat",
-    siret: "",
-    publisher: "", // directeur de la publication
+    legalForm: "SASU (société par actions simplifiée unipersonnelle)",
+    capital: "7 500 €",
+    siren: "101 125 656",
+    siret: "101 125 656 00013",
+    rcs: "101 125 656 R.C.S. Angers",
+    vat: "FR71101125656",
+    naf: "47.99A",
+    publisher: "Adrien Aivand Assadi, Président", // directeur de la publication
     host: "Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Chypre",
   },
   social: {

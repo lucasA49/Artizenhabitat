@@ -17,6 +17,12 @@ export default function PrivacyPage() {
         breadcrumbs={[{ name: "Politique de confidentialité", path: "/politique-de-confidentialite" }]}
       />
       <div className="container-site prose prose-lg max-w-3xl py-16 sm:py-20 prose-headings:font-display prose-headings:font-semibold prose-headings:tracking-tight">
+        <h2>Responsable du traitement</h2>
+        <p>
+          {siteConfig.legal.companyName}, {siteConfig.contact.address.streetAddress}, {siteConfig.contact.address.postalCode}{" "}
+          {siteConfig.contact.address.addressLocality} (SIRET {siteConfig.legal.siret}), représentée par{" "}
+          {siteConfig.legal.publisher}.
+        </p>
         <h2>Données collectées</h2>
         <p>
           Lorsque vous utilisez le formulaire de contact, nous collectons votre nom, votre e-mail et, si vous les
@@ -31,6 +37,10 @@ export default function PrivacyPage() {
           Conformément au RGPD, vous disposez d&apos;un droit d&apos;accès, de rectification et de suppression de vos
           données. Pour l&apos;exercer, contactez-nous
           {siteConfig.contact.email ? ` à ${siteConfig.contact.email}` : " via le formulaire de contact"}.
+        </p>
+        <p>
+          Vous pouvez également introduire une réclamation auprès de la CNIL (
+          <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">cnil.fr</a>).
         </p>
         <h2>Cookies</h2>
         <p>
