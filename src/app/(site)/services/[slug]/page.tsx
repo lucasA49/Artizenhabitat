@@ -9,7 +9,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { RgeBadge } from "@/components/site/RgeBadge";
 import { ServiceCard } from "@/components/site/ServiceCard";
 import { getService, services } from "@/config/services";
-import { absoluteUrl, siteConfig } from "@/config/site";
+import { absoluteUrl, siteConfig, withCity } from "@/config/site";
 import { faqJsonLd, ORG_ID, pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
     title: service.metaTitle,
     description: service.metaDescription,
     path: `/services/${service.slug}`,
+    image: { url: service.image, alt: service.h1 ?? service.title },
   });
 }
 
@@ -39,7 +40,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
     <>
       <PageHero
         eyebrow={isEnergy ? "Rénovation énergétique" : "Rénovation intérieure"}
-        title={service.title}
+        title={withCity(service.h1 ?? service.title)}
         intro={service.excerpt}
         image={service.image}
         breadcrumbs={[
@@ -159,15 +160,17 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             "@context": "https://schema.org",
             "@type": "Service",
             "@id": `${url}#service`,
-            name: service.title,
+            name: withCity(service.h1 ?? service.title),
             serviceType: service.title,
+            category: isEnergy ? "Rénovation énergétique" : "Rénovation intérieure",
             description: service.metaDescription,
             url,
             provider: { "@id": ORG_ID },
             image: absoluteUrl(service.image),
             ...(siteConfig.areaServed.length
-              ? { areaServed: siteConfig.areaServed.map((name) => ({ "@type": "City", name })) }
+              ? { areaServed: siteConfig.areaServed.map((name) => ({ "@type": "Place", name })) }
               : {}),
+            ...(service.aides?.length ? { termsOfService: `Aides possibles sous conditions : ${service.aides.join(", ")}.` } : {}),
             hasOfferCatalog: {
               "@type": "OfferCatalog",
               name: service.title,

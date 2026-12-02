@@ -16,6 +16,7 @@ export function Footer() {
           <p className="mt-6 max-w-sm text-sm leading-relaxed">
             Pompe à chaleur, climatisation, isolation et façade. Une entreprise certifiée RGE et un interlocuteur
             unique, de l&apos;étude à la mise en service.
+            {siteConfig.mainCity && <> Basée à {siteConfig.mainCity}, nous intervenons dans tout le Grand Ouest.</>}
           </p>
           <div className="mt-8">
             <RgeBadge tone="light" size="sm" />

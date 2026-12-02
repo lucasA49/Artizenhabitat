@@ -7,9 +7,9 @@ import { absoluteUrl, siteConfig } from "@/config/site";
 import { ORG_ID, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Contact et devis gratuit",
+  title: "Devis gratuit pompe à chaleur",
   description:
-    "Contactez Artizen Habitat pour votre projet de rénovation ou d'aménagement intérieur. Devis gratuit et sans engagement, réponse rapide.",
+    "Contactez Artizen Habitat, entreprise RGE, pour votre pompe à chaleur, climatisation, isolation ou ravalement de façade. Visite technique et devis gratuits, sans engagement.",
   path: "/contact",
 });
 
@@ -47,6 +47,11 @@ export default function ContactPage() {
               </div>
             ))}
           </dl>
+          {siteConfig.googleBusinessUrl && (
+            <a href={siteConfig.googleBusinessUrl} target="_blank" rel="noopener noreferrer" className="btn-outline mt-8 w-full">
+              Itinéraire & avis sur Google
+            </a>
+          )}
           {siteConfig.areaServed.length > 0 && (
             <div className="mt-10">
               <h2 className="eyebrow text-taupe-500">Zone d&apos;intervention</h2>

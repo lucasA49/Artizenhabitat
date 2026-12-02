@@ -12,7 +12,7 @@ import { siteConfig } from "@/config/site";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Aides à la rénovation énergétique & certification RGE",
+  title: "Aides rénovation énergétique",
   description:
     "MaPrimeRénov', primes CEE, éco-PTZ, TVA réduite : quelles aides pour votre pompe à chaleur, votre isolation ou votre ITE ? Pourquoi passer par une entreprise certifiée RGE.",
   path: "/aides-et-rge",

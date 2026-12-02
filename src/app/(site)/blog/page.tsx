@@ -9,9 +9,9 @@ import { ORG_ID, pageMetadata } from "@/lib/seo";
 export const revalidate = 3600;
 
 export const metadata = pageMetadata({
-  title: "Conseils rénovation & actualités",
+  title: "Conseils rénovation énergétique",
   description:
-    "Conseils d'artisan, idées d'aménagement, guides travaux et actualités d'Artizen Habitat pour réussir la rénovation de votre habitat.",
+    "Guides pratiques sur la pompe à chaleur, l'isolation, la façade et les aides (MaPrimeRénov', CEE) : les conseils d'Artizen Habitat, entreprise RGE, pour bien rénover.",
   path: "/blog",
 });
 

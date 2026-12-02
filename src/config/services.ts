@@ -17,8 +17,10 @@ export type Service = {
   /** Aides potentiellement mobilisables (affichées avec la mention « sous conditions ») */
   aides?: string[];
   title: string;
-  /** Titre SEO (≤ 60 caractères) */
+  /** Titre SEO (≤ 42 caractères : « | Artizen Habitat » est ajouté, Google coupe vers 60) */
   metaTitle: string;
+  /** Titre H1 de la page, plus explicite que `title` (défaut : `title`) */
+  h1?: string;
   /** Meta description (≤ 160 caractères) */
   metaDescription: string;
   icon: ServiceIcon;
@@ -37,7 +39,8 @@ export const services: Service[] = [
     slug: "pompe-a-chaleur",
     title: "Pompe à chaleur",
     highlight: "Air/eau et air/air",
-    metaTitle: "Installation de pompe à chaleur par un artisan RGE",
+    metaTitle: "Installation pompe à chaleur RGE",
+    h1: "Installation de pompe à chaleur",
     metaDescription:
       "Installation de pompe à chaleur air/eau et air/air par une entreprise certifiée RGE : étude, dimensionnement, pose et mise en service. Aides possibles sous conditions.",
     icon: "pump",
@@ -87,7 +90,8 @@ export const services: Service[] = [
     slug: "climatisation",
     title: "Climatisation réversible",
     highlight: "Rafraîchir l'été, chauffer l'hiver",
-    metaTitle: "Climatisation réversible : installation et entretien",
+    metaTitle: "Climatisation réversible",
+    h1: "Installation de climatisation réversible",
     metaDescription:
       "Installation de climatisation réversible mono-split, multi-split ou gainable par un professionnel. Fraîcheur l'été, chauffage économique l'hiver. Devis gratuit.",
     icon: "snow",
@@ -132,7 +136,8 @@ export const services: Service[] = [
     slug: "isolation-des-combles",
     title: "Isolation des combles",
     highlight: "Jusqu'à 30 % des pertes de chaleur",
-    metaTitle: "Isolation des combles perdus et aménagés — artisan RGE",
+    metaTitle: "Isolation des combles RGE",
+    h1: "Isolation des combles perdus et aménagés",
     metaDescription:
       "Isolation des combles perdus par soufflage et des combles aménagés (rampants) par une entreprise RGE. Moins de pertes de chaleur, aides possibles sous conditions.",
     icon: "roof",
@@ -177,7 +182,8 @@ export const services: Service[] = [
     slug: "isolation-thermique-exterieur",
     title: "Isolation thermique par l'extérieur (ITE)",
     highlight: "Isoler sans perdre de surface",
-    metaTitle: "Isolation thermique par l'extérieur (ITE) — artisan RGE",
+    metaTitle: "Isolation par l'extérieur (ITE)",
+    h1: "Isolation thermique par l'extérieur (ITE)",
     metaDescription:
       "Isolation thermique par l'extérieur (ITE) par une entreprise certifiée RGE : isolant sous enduit ou bardage, suppression des ponts thermiques et façade neuve. Aides sous conditions.",
     icon: "facade",
@@ -222,7 +228,8 @@ export const services: Service[] = [
     slug: "ravalement-de-facade",
     title: "Ravalement de façade",
     highlight: "Protéger et valoriser",
-    metaTitle: "Ravalement de façade : nettoyage, enduit, peinture",
+    metaTitle: "Ravalement de façade et enduit",
+    h1: "Ravalement de façade",
     metaDescription:
       "Ravalement de façade : nettoyage, traitement des fissures, enduit, peinture et imperméabilisation. Possibilité de coupler avec une isolation par l'extérieur (ITE).",
     icon: "facade",
@@ -266,7 +273,7 @@ export const services: Service[] = [
     category: "interieur",
     slug: "renovation-interieure",
     title: "Rénovation intérieure",
-    metaTitle: "Rénovation intérieure complète, clé en main",
+    metaTitle: "Rénovation intérieure clé en main",
     metaDescription:
       "Rénovation intérieure de maison et d'appartement : démolition, plâtrerie, sols, peinture, finitions. Un seul interlocuteur et un devis gratuit et détaillé.",
     icon: "home",
@@ -309,7 +316,7 @@ export const services: Service[] = [
     category: "interieur",
     slug: "amenagement-interieur",
     title: "Aménagement intérieur",
-    metaTitle: "Aménagement intérieur sur mesure : dressing, placards",
+    metaTitle: "Aménagement intérieur sur mesure",
     metaDescription:
       "Aménagement intérieur sur mesure : dressing, placards, rangements, cloisons, aménagement de combles. Optimisez chaque mètre carré de votre habitat.",
     icon: "layout",
@@ -347,7 +354,7 @@ export const services: Service[] = [
     category: "interieur",
     slug: "renovation-salle-de-bain",
     title: "Rénovation de salle de bain",
-    metaTitle: "Rénovation de salle de bain clé en main",
+    metaTitle: "Rénovation de salle de bain",
     metaDescription:
       "Rénovation de salle de bain : douche à l'italienne, remplacement de baignoire, carrelage, meuble vasque, accessibilité PMR. Devis gratuit et travaux soignés.",
     icon: "bath",
@@ -386,7 +393,7 @@ export const services: Service[] = [
     category: "interieur",
     slug: "renovation-cuisine",
     title: "Rénovation de cuisine",
-    metaTitle: "Rénovation de cuisine : pose et aménagement",
+    metaTitle: "Rénovation et pose de cuisine",
     metaDescription:
       "Rénovation de cuisine : dépose, pose de cuisine équipée, crédence, plan de travail, sols et peinture. Une cuisine fonctionnelle et à votre image.",
     icon: "kitchen",
@@ -424,7 +431,7 @@ export const services: Service[] = [
     category: "interieur",
     slug: "peinture-revetements",
     title: "Peinture & revêtements",
-    metaTitle: "Peinture intérieure et revêtements de sols et murs",
+    metaTitle: "Peinture et revêtements",
     metaDescription:
       "Peinture intérieure, papier peint, enduits décoratifs, pose de parquet, carrelage et sols souples. Des finitions impeccables pour un intérieur rafraîchi.",
     icon: "paint",
@@ -462,7 +469,7 @@ export const services: Service[] = [
     category: "interieur",
     slug: "platrerie-isolation",
     title: "Plâtrerie & isolation",
-    metaTitle: "Plâtrerie, cloisons, faux plafonds et isolation",
+    metaTitle: "Plâtrerie et faux plafonds",
     metaDescription:
       "Plâtrerie et isolation intérieure : cloisons, doublages, faux plafonds, isolation des murs et combles. Plus de confort et moins de dépenses d'énergie.",
     icon: "wall",

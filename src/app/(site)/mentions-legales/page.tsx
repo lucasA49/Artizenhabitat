@@ -6,6 +6,7 @@ export const metadata = pageMetadata({
   title: "Mentions légales",
   description: `Mentions légales du site ${siteConfig.name}.`,
   path: "/mentions-legales",
+  local: false,
 });
 
 export default function LegalPage() {

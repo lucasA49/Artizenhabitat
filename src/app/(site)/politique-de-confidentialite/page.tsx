@@ -6,6 +6,7 @@ export const metadata = pageMetadata({
   title: "Politique de confidentialité",
   description: `Comment ${siteConfig.name} collecte et protège vos données personnelles.`,
   path: "/politique-de-confidentialite",
+  local: false,
 });
 
 export default function PrivacyPage() {

@@ -3,22 +3,26 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Faq } from "@/components/site/Faq";
+import { GoogleReviews } from "@/components/site/GoogleReviews";
 import { ArrowRight } from "@/components/site/Icons";
 import { PostCard } from "@/components/site/PostCard";
 import { RgeBadge } from "@/components/site/RgeBadge";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { energyServices, interiorServices } from "@/config/services";
-import { siteConfig } from "@/config/site";
+import { siteConfig, withCity } from "@/config/site";
 import { getPublishedPosts } from "@/lib/posts";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 
 export const revalidate = 3600;
 
 export const metadata = pageMetadata({
-  title: `${siteConfig.name} — Pompe à chaleur, isolation & façade | Entreprise RGE`,
+  title: siteConfig.mainCity
+    ? `Pompe à chaleur & isolation RGE à ${siteConfig.mainCity} | ${siteConfig.name}`
+    : `Pompe à chaleur, isolation, façade RGE | ${siteConfig.name}`,
   description: siteConfig.description,
   path: "/",
   absoluteTitle: true,
+  local: false,
 });
 
 const aides = ["MaPrimeRénov'", "Primes CEE", "Éco-prêt à taux zéro", "TVA à 5,5 %"];
@@ -68,10 +72,11 @@ export default async function HomePage() {
         <div className="container-site pt-20 pb-14 sm:pb-20">
           <RgeBadge tone="light" />
           <h1 className="mt-8 max-w-3xl text-[2.6rem] leading-[1.02] font-semibold text-balance text-white sm:text-7xl">
-            Pompe à chaleur, isolation, façade.
+            {withCity("Pompe à chaleur, isolation, façade")}.
           </h1>
           <p className="mt-7 max-w-xl text-lg text-pretty text-white/85 sm:text-xl">
-            Réduisez durablement vos factures d&apos;énergie avec une entreprise <strong className="font-semibold text-white">certifiée RGE</strong>.
+            Réduisez durablement vos factures d&apos;énergie avec une entreprise <strong className="font-semibold text-white">certifiée RGE</strong>
+            {siteConfig.mainCity ? <>, basée à {siteConfig.mainCity} et présente dans tout le Grand Ouest</> : null}.
             Vos travaux peuvent être financés en partie par les aides de l&apos;État.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
@@ -203,6 +208,9 @@ export default async function HomePage() {
           ))}
         </ol>
       </section>
+
+      {/* AVIS GOOGLE (affiché seulement si GOOGLE_PLACES_API_KEY est configurée) */}
+      <GoogleReviews />
 
       {/* TRAVAUX INTÉRIEURS */}
       {interiorServices.length > 0 && (

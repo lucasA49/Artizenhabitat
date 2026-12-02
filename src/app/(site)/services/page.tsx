@@ -8,7 +8,7 @@ import { absoluteUrl } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Pompe à chaleur, isolation, ITE, ravalement — nos services",
+  title: "Pompe à chaleur, isolation, ITE, façade",
   description:
     "Entreprise certifiée RGE : pompe à chaleur, climatisation, isolation des combles, isolation thermique par l'extérieur et ravalement de façade. Rénovation intérieure en complément.",
   path: "/services",
