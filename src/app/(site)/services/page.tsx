@@ -1,7 +1,6 @@
 import { JsonLd } from "@/components/JsonLd";
 import { CtaBand } from "@/components/site/CtaBand";
 import { PageHero } from "@/components/site/PageHero";
-import { RgeBadge } from "@/components/site/RgeBadge";
 import { ServiceCard } from "@/components/site/ServiceCard";
 import { energyServices, interiorServices, services } from "@/config/services";
 import { absoluteUrl } from "@/config/site";
@@ -10,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Pompe à chaleur, isolation, ITE, façade",
   description:
-    "Entreprise certifiée RGE : pompe à chaleur, climatisation, isolation des combles, isolation thermique par l'extérieur et ravalement de façade. Rénovation intérieure en complément.",
+    "Artizen Habitat, à Cholet : pompe à chaleur, climatisation, isolation des combles, isolation thermique par l'extérieur et ravalement de façade. Rénovation intérieure en complément.",
   path: "/services",
 });
 
@@ -19,14 +18,13 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Nos services"
-        title="Rénovation énergétique et travaux, par une entreprise RGE."
+        title="Rénovation énergétique et travaux, de l'étude à la mise en service."
         intro="Pompe à chaleur, climatisation, isolation et façade : nos solutions pour réduire vos consommations, complétées par nos travaux de rénovation intérieure."
         breadcrumbs={[{ name: "Nos services", path: "/services" }]}
       />
       <section className="container-site py-20 sm:py-24">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 className="text-3xl font-semibold sm:text-4xl">Rénovation énergétique</h2>
-          <RgeBadge size="sm" />
         </div>
         <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {energyServices.map((service, i) => (

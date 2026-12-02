@@ -16,7 +16,7 @@ const archivo = Archivo({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — Pompe à chaleur, isolation & façade | RGE`,
+    default: `Pompe à chaleur, isolation, façade | ${siteConfig.name}`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,

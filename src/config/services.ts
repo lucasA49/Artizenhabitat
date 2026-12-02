@@ -10,7 +10,7 @@ export type ServiceCategory = "energie" | "interieur";
 
 export type Service = {
   slug: string;
-  /** "energie" = cœur de métier RGE, mis en avant partout ; "interieur" = travaux complémentaires */
+  /** "energie" = cœur de métier (rénovation énergétique), mis en avant partout ; "interieur" = travaux complémentaires */
   category: ServiceCategory;
   /** Accroche courte affichée sur la carte (ex: "Jusqu'à 3× moins de consommation") */
   highlight?: string;
@@ -39,17 +39,17 @@ export const services: Service[] = [
     slug: "pompe-a-chaleur",
     title: "Pompe à chaleur",
     highlight: "Air/eau et air/air",
-    metaTitle: "Installation pompe à chaleur RGE",
+    metaTitle: "Installation de pompe à chaleur",
     h1: "Installation de pompe à chaleur",
     metaDescription:
-      "Installation de pompe à chaleur air/eau et air/air par une entreprise certifiée RGE : étude, dimensionnement, pose et mise en service. Aides possibles sous conditions.",
+      "Installation de pompe à chaleur air/eau et air/air : étude, dimensionnement, pose et mise en service. Aides possibles, financement jusqu'à 180 mois.",
     icon: "pump",
     image: "/images/service-pompe-a-chaleur.jpg",
     excerpt:
       "Remplacez votre chaudière fioul ou gaz par une pompe à chaleur performante, dimensionnée pour votre logement.",
     intro: [
       "La pompe à chaleur capte les calories présentes dans l'air extérieur pour chauffer votre logement et, selon les modèles, produire votre eau chaude. Pour un kilowattheure d'électricité consommé, elle restitue plusieurs kilowattheures de chaleur : c'est l'une des solutions les plus efficaces pour réduire durablement votre facture de chauffage.",
-      "Entreprise certifiée RGE, Artizen Habitat réalise l'étude de votre logement, dimensionne l'équipement au plus juste, installe et met en service votre pompe à chaleur. Une installation par un professionnel RGE est indispensable pour prétendre aux aides publiques.",
+      "Artizen Habitat réalise l'étude de votre logement, dimensionne l'équipement au plus juste, installe et met en service votre pompe à chaleur. Nous vous indiquons dès le devis les aides envisageables et les solutions de financement.",
     ],
     prestations: [
       "Visite technique et étude des besoins de chauffage",
@@ -62,7 +62,7 @@ export const services: Service[] = [
     ],
     benefits: [
       { title: "Factures en baisse", text: "Une énergie largement renouvelable, puisée dans l'air extérieur." },
-      { title: "Installation RGE", text: "Condition indispensable pour bénéficier des aides de l'État." },
+      { title: "Aides & financement", text: "Les aides envisageables indiquées dès le devis, et un paiement étalable en mensualités." },
       { title: "Confort toute l'année", text: "Chaleur homogène l'hiver ; certains modèles rafraîchissent l'été." },
     ],
     aides: ["MaPrimeRénov'", "Certificats d'économies d'énergie (CEE)", "Éco-prêt à taux zéro", "TVA à taux réduit"],
@@ -136,17 +136,17 @@ export const services: Service[] = [
     slug: "isolation-des-combles",
     title: "Isolation des combles",
     highlight: "Jusqu'à 30 % des pertes de chaleur",
-    metaTitle: "Isolation des combles RGE",
+    metaTitle: "Isolation des combles",
     h1: "Isolation des combles perdus et aménagés",
     metaDescription:
-      "Isolation des combles perdus par soufflage et des combles aménagés (rampants) par une entreprise RGE. Moins de pertes de chaleur, aides possibles sous conditions.",
+      "Isolation des combles perdus par soufflage et des combles aménagés (rampants). Moins de pertes de chaleur, aides possibles sous conditions. Devis gratuit.",
     icon: "roof",
     image: "/images/service-isolation-combles.jpg",
     excerpt:
       "Le toit est la première source de déperditions : isoler vos combles est le geste le plus rentable.",
     intro: [
       "Selon l'ADEME, jusqu'à 25 à 30 % de la chaleur d'une maison non isolée s'échappe par le toit. Isoler les combles est donc souvent le premier chantier à mener : rapide, efficace, et vite rentabilisé.",
-      "Artizen Habitat, certifiée RGE, isole vos combles perdus par soufflage d'isolant ou vos combles aménagés sous rampants, avec des épaisseurs conformes aux exigences des aides à la rénovation énergétique.",
+      "Artizen Habitat isole vos combles perdus par soufflage d'isolant ou vos combles aménagés sous rampants, avec des épaisseurs conformes aux exigences des aides à la rénovation énergétique.",
     ],
     prestations: [
       "Diagnostic des combles et de l'isolation existante",
@@ -185,14 +185,14 @@ export const services: Service[] = [
     metaTitle: "Isolation par l'extérieur (ITE)",
     h1: "Isolation thermique par l'extérieur (ITE)",
     metaDescription:
-      "Isolation thermique par l'extérieur (ITE) par une entreprise certifiée RGE : isolant sous enduit ou bardage, suppression des ponts thermiques et façade neuve. Aides sous conditions.",
+      "Isolation thermique par l'extérieur (ITE) : isolant sous enduit ou bardage, suppression des ponts thermiques et façade neuve. Aides sous conditions.",
     icon: "facade",
     image: "/images/service-ite.jpg",
     excerpt:
       "Isolez vos murs par l'extérieur : aucune surface perdue, ponts thermiques traités et façade entièrement rénovée.",
     intro: [
       "Les murs représentent une part importante des déperditions d'une maison. L'isolation thermique par l'extérieur (ITE) enveloppe le bâtiment d'un manteau isolant continu, recouvert d'un enduit ou d'un bardage.",
-      "Avantage décisif : vous ne perdez aucun mètre carré habitable, les travaux se déroulent sans toucher à votre intérieur, et votre façade est rénovée dans le même temps. Notre certification RGE vous ouvre l'accès aux aides publiques.",
+      "Avantage décisif : vous ne perdez aucun mètre carré habitable, les travaux se déroulent sans toucher à votre intérieur, et votre façade est rénovée dans le même temps. Des aides publiques peuvent réduire le coût du chantier, sous conditions.",
     ],
     prestations: [
       "Diagnostic de la façade et du support",
@@ -231,7 +231,7 @@ export const services: Service[] = [
     metaTitle: "Ravalement de façade et enduit",
     h1: "Ravalement de façade",
     metaDescription:
-      "Ravalement de façade : nettoyage, traitement des fissures, enduit, peinture et imperméabilisation. Possibilité de coupler avec une isolation par l'extérieur (ITE).",
+      "Ravalement de façade : nettoyage, traitement des fissures, enduit, peinture et imperméabilisation. Possibilité de coupler avec une ITE.",
     icon: "facade",
     image: "/images/service-ravalement-facade.jpg",
     excerpt:

@@ -18,7 +18,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: s.category === "energie" ? 0.9 : 0.6,
       images: [absoluteUrl(s.image)],
     })),
-    { url: absoluteUrl("/aides-et-rge"), changeFrequency: "monthly", priority: 0.9 },
+    { url: absoluteUrl("/aides"), changeFrequency: "monthly", priority: 0.9 },
+    { url: absoluteUrl("/financement"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/contact"), changeFrequency: "yearly", priority: 0.8 },
     { url: absoluteUrl("/blog"), lastModified: latestPost, changeFrequency: "weekly", priority: 0.7 },
     ...posts.map((p) => ({

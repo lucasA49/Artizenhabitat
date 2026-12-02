@@ -9,7 +9,7 @@ import { ORG_ID, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Devis gratuit pompe à chaleur",
   description:
-    "Contactez Artizen Habitat, entreprise RGE, pour votre pompe à chaleur, climatisation, isolation ou ravalement de façade. Visite technique et devis gratuits, sans engagement.",
+    "Contactez Artizen Habitat, à Cholet, pour votre pompe à chaleur, climatisation, isolation ou ravalement de façade. Visite technique et devis gratuits, sans engagement.",
   path: "/contact",
 });
 

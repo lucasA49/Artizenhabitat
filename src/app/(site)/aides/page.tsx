@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { CreditNotice } from "@/components/site/CreditNotice";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Faq } from "@/components/site/Faq";
-import { ArrowRight, Check } from "@/components/site/Icons";
+import { ArrowRight } from "@/components/site/Icons";
 import { PageHero } from "@/components/site/PageHero";
-import { RgeBadge } from "@/components/site/RgeBadge";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { energyServices } from "@/config/services";
 import { siteConfig } from "@/config/site";
@@ -14,8 +14,8 @@ import { faqJsonLd, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Aides rénovation énergétique",
   description:
-    "MaPrimeRénov', primes CEE, éco-PTZ, TVA réduite : quelles aides pour votre pompe à chaleur, votre isolation ou votre ITE ? Pourquoi passer par une entreprise certifiée RGE.",
-  path: "/aides-et-rge",
+    "MaPrimeRénov', primes CEE, éco-PTZ, TVA réduite : quelles aides pour votre pompe à chaleur, votre isolation ou votre ITE ? Les dispositifs et leurs conditions.",
+  path: "/aides",
 });
 
 const aides = [
@@ -39,16 +39,12 @@ const aides = [
 
 const faq = [
   {
-    q: "Qu'est-ce que la certification RGE ?",
-    a: "RGE signifie « Reconnu Garant de l'Environnement ». Cette qualification est délivrée aux entreprises du bâtiment qui respectent des critères de compétence et de qualité dans la rénovation énergétique. Elle est contrôlée régulièrement.",
+    q: "Comment savoir à quelles aides j'ai droit ?",
+    a: "Cela dépend de vos revenus, de votre logement et des travaux envisagés. Lors de la visite, nous étudions votre situation et vous indiquons les aides envisageables. Vous pouvez aussi faire une simulation sur france-renov.gouv.fr.",
   },
   {
-    q: "Pourquoi faire appel à une entreprise RGE ?",
-    a: "Pour la plupart des aides publiques (MaPrimeRénov', CEE, éco-PTZ), les travaux doivent obligatoirement être réalisés par une entreprise RGE dans le domaine concerné. C'est aussi une garantie de savoir-faire.",
-  },
-  {
-    q: "Comment vérifier qu'une entreprise est bien RGE ?",
-    a: "L'annuaire officiel des professionnels RGE est consultable sur le site France Rénov' (france-renov.gouv.fr).",
+    q: "Peut-on combiner les aides et un financement ?",
+    a: `Oui. Les aides réduisent le coût de vos travaux, et le reste à charge peut être financé en mensualités, jusqu'à ${siteConfig.financing.maxMonths} mois avec ${siteConfig.financing.lender}, sous réserve d'acceptation du dossier.`,
   },
   {
     q: "Les aides sont-elles cumulables ?",
@@ -57,65 +53,35 @@ const faq = [
 ];
 
 export default function AidesPage() {
-  const { rge } = siteConfig;
   return (
     <>
       <PageHero
-        eyebrow="Aides & certification RGE"
+        eyebrow="Aides à la rénovation"
         title="Financez vos travaux grâce aux aides à la rénovation énergétique."
-        intro="Entreprise certifiée RGE, Artizen Habitat réalise des travaux éligibles aux principales aides de l'État. Nous vous aidons à y voir clair dès le devis."
+        intro="MaPrimeRénov', primes CEE, éco-prêt à taux zéro, TVA réduite : nous vous aidons à y voir clair dès le devis sur les aides envisageables pour votre projet."
         image="/images/facade-finie.jpg"
-        breadcrumbs={[{ name: "Aides & RGE", path: "/aides-et-rge" }]}
-      >
-        <div className="mt-8">
-          <RgeBadge tone="light" />
-        </div>
-      </PageHero>
+        breadcrumbs={[{ name: "Aides", path: "/aides" }]}
+      />
 
-      {/* RGE */}
+      {/* AIDES + FINANCEMENT */}
       <section className="container-site grid gap-16 py-24 sm:py-28 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <SectionHeading index="01" eyebrow="La certification RGE" title="Une garantie de qualité, et la clé des aides." />
+          <SectionHeading index="01" eyebrow="Notre accompagnement" title="Des aides, et un financement pour le reste." />
           <div className="mt-8 space-y-5 text-lg text-ink-600">
             <p>
-              La mention <strong className="text-ink">RGE — Reconnu Garant de l&apos;Environnement</strong> distingue les
-              entreprises qualifiées en rénovation énergétique. Elle repose sur des critères de compétence, de
-              références et de contrôle des chantiers.
+              Dès la visite technique, nous étudions votre projet et vous indiquons les aides auxquelles vos travaux
+              peuvent ouvrir droit, selon vos revenus et votre logement.
             </p>
             <p>
-              Surtout, elle conditionne l&apos;accès à la plupart des aides publiques : sans entreprise RGE, pas de
-              MaPrimeRénov&apos;, ni de prime CEE, ni d&apos;éco-prêt à taux zéro.
+              Pour le reste à charge, vous pouvez étaler le paiement de vos travaux jusqu&apos;à{" "}
+              {siteConfig.financing.maxMonths} mois avec notre partenaire {siteConfig.financing.lender}, sous réserve
+              d&apos;acceptation de votre dossier.
             </p>
           </div>
-          {(rge.organisme || rge.qualifications.length > 0) && (
-            <dl className="mt-10 border-t border-ink">
-              {rge.organisme && (
-                <div className="flex justify-between gap-6 border-b border-line py-4">
-                  <dt className="text-taupe-500">Organisme certificateur</dt>
-                  <dd className="font-medium text-ink">{rge.organisme}</dd>
-                </div>
-              )}
-              {rge.numero && (
-                <div className="flex justify-between gap-6 border-b border-line py-4">
-                  <dt className="text-taupe-500">N° de certificat</dt>
-                  <dd className="font-medium text-ink">{rge.numero}</dd>
-                </div>
-              )}
-              {rge.qualifications.map((q) => (
-                <div key={q} className="flex items-center gap-3 border-b border-line py-4 text-ink">
-                  <Check className="size-4 text-gold-600" /> {q}
-                </div>
-              ))}
-            </dl>
-          )}
-          <a
-            href="https://france-renov.gouv.fr"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link-arrow mt-10 text-ink hover:text-gold-700"
-          >
-            Annuaire officiel des pros RGE (France Rénov&apos;) <ArrowRight className="size-4" />
-          </a>
+          <Link href="/financement" className="link-arrow mt-10 text-ink hover:text-gold-700">
+            Le financement en détail <ArrowRight className="size-4" />
+          </Link>
+          <CreditNotice className="mt-10 border-t border-line pt-6" />
         </div>
         <div className="relative aspect-[4/5] lg:col-span-5 lg:col-start-8">
           <Image src="/images/pac-jardin.jpg" alt="Pompe à chaleur installée dans le jardin d'une maison" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
@@ -166,7 +132,7 @@ export default function AidesPage() {
       <section className="border-t border-line">
         <div className="container-site grid gap-12 py-24 sm:py-28 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeading eyebrow="Questions fréquentes" title="RGE et aides : l'essentiel." />
+            <SectionHeading eyebrow="Questions fréquentes" title="Les aides : l'essentiel." />
           </div>
           <div className="lg:col-span-7 lg:col-start-6">
             <Faq items={faq} />

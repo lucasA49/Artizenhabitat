@@ -29,6 +29,18 @@ export default function LegalPage() {
           {contact.phone && <><br />Téléphone : {contact.phone}</>}
         </p>
         {legal.publisher && <p>Directeur de la publication : {legal.publisher}</p>}
+        <h2>Intermédiation en crédit</h2>
+        <p>
+          {legal.companyName} intervient en qualité d&apos;intermédiaire de crédit à titre non exclusif pour le compte
+          de {siteConfig.financing.lender}, prêteur
+          {siteConfig.financing.orias ? <> (ORIAS n° {siteConfig.financing.orias}, vérifiable sur orias.fr)</> : null}. Elle
+          apporte son concours à la réalisation d&apos;opérations de crédit sans agir en qualité de prêteur
+          {siteConfig.financing.intermediaryOrias ? <> (ORIAS n° {siteConfig.financing.intermediaryOrias})</> : null}. Toute offre
+          de financement est soumise à l&apos;acceptation du dossier par le prêteur.
+        </p>
+        <p>
+          Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.
+        </p>
         <h2>Hébergement</h2>
         <p>{legal.host}</p>
         <h2>Propriété intellectuelle</h2>

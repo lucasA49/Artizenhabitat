@@ -6,7 +6,7 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { Faq } from "@/components/site/Faq";
 import { ArrowRight } from "@/components/site/Icons";
 import { PageHero } from "@/components/site/PageHero";
-import { RgeBadge } from "@/components/site/RgeBadge";
+import { CreditNotice } from "@/components/site/CreditNotice";
 import { ServiceCard } from "@/components/site/ServiceCard";
 import { getService, services } from "@/config/services";
 import { absoluteUrl, siteConfig, withCity } from "@/config/site";
@@ -52,7 +52,6 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           <Link href={`/contact?service=${encodeURIComponent(service.title)}`} className="btn-gold">
             {isEnergy ? "Étude & devis gratuits" : "Demander un devis"} <ArrowRight className="size-4" />
           </Link>
-          {isEnergy && <RgeBadge tone="light" size="sm" />}
         </div>
       </PageHero>
 
@@ -94,14 +93,26 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 ))}
               </ul>
               <p className="mt-6 text-sm text-white/60">
-                Sous conditions d&apos;éligibilité (revenus, logement, performance des équipements). Travaux réalisés
-                par une entreprise certifiée RGE.
+                Sous conditions d&apos;éligibilité (revenus, logement, performance des équipements).
               </p>
-              <Link href="/aides-et-rge" className="link-arrow mt-6 text-white hover:text-gold-300">
+              <Link href="/aides" className="link-arrow mt-6 text-white hover:text-gold-300">
                 Tout savoir sur les aides <ArrowRight className="size-4" />
               </Link>
             </div>
           )}
+
+          <div className="mt-6 border border-line bg-white p-8 sm:p-10">
+            <p className="eyebrow text-gold-700">Financement</p>
+            <h2 className="mt-4 text-3xl font-semibold">Payez en mensualités, jusqu&apos;à {siteConfig.financing.maxMonths} mois</h2>
+            <p className="mt-4 text-ink-600">
+              Votre projet de {service.title.toLowerCase()} peut être financé avec notre partenaire{" "}
+              {siteConfig.financing.lender}, sous réserve d&apos;acceptation de votre dossier.
+            </p>
+            <Link href="/financement" className="link-arrow mt-6 text-ink hover:text-gold-700">
+              Le financement en détail <ArrowRight className="size-4" />
+            </Link>
+            <CreditNotice className="mt-8 border-t border-line pt-6" />
+          </div>
 
           <h2 className="mt-20 mb-8 text-3xl font-semibold sm:text-4xl">Questions fréquentes</h2>
           <Faq items={service.faq} />
@@ -110,7 +121,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         <aside className="lg:col-span-4 lg:col-start-9">
           <div className="space-y-8 lg:sticky lg:top-28">
             <div className="border border-line bg-white p-8">
-              {isEnergy ? <RgeBadge size="sm" /> : <p className="eyebrow text-gold-700">Devis gratuit</p>}
+              <p className="eyebrow text-gold-700">Devis gratuit</p>
               <p className="mt-4 font-display text-2xl font-semibold text-ink">Un projet de {service.title.toLowerCase()} ?</p>
               <p className="mt-3 text-ink-600">Visite technique et devis détaillé offerts, sans engagement.</p>
               <Link href={`/contact?service=${encodeURIComponent(service.title)}`} className="btn-primary mt-8 w-full">

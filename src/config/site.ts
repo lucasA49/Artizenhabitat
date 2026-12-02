@@ -11,7 +11,7 @@ export const siteConfig = {
   shortName: "Artizen",
   tagline: "Rénovation & Aménagement",
   description:
-    "Artizen Habitat, entreprise RGE à Cholet et dans le Grand Ouest : pompe à chaleur, climatisation, isolation, ITE et ravalement de façade. Devis gratuit.",
+    "Artizen Habitat à Cholet (49, 44, 85, 79) : pompe à chaleur, climatisation, isolation, ITE et ravalement de façade. Devis gratuit, financement jusqu'à 180 mois.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
   locale: "fr_FR",
   language: "fr",
@@ -19,9 +19,10 @@ export const siteConfig = {
   keywords: [
     "pompe à chaleur Cholet",
     "isolation Cholet",
-    "entreprise RGE Cholet",
+    "rénovation énergétique Cholet",
+    "pompe à chaleur Maine-et-Loire",
+    "pompe à chaleur Vendée",
     "rénovation énergétique Grand Ouest",
-    "entreprise RGE",
     "installateur pompe à chaleur",
     "pompe à chaleur air eau",
     "climatisation réversible",
@@ -30,15 +31,15 @@ export const siteConfig = {
     "ITE",
     "ravalement de façade",
     "rénovation énergétique",
-    "MaPrimeRénov'",
+    "financement travaux rénovation",
   ],
   /**
-   * Certification RGE — affichée sur tout le site.
-   * Renseignez l'organisme (Qualibat, Qualit'EnR / QualiPAC…) et le numéro de
-   * certificat : c'est un vrai gage de confiance, et vérifiable sur france-renov.gouv.fr.
+   * Certification RGE. ⚠️ Ne passer `certified` à true qu'avec un certificat valide
+   * (vérifiable sur france-renov.gouv.fr) : sinon, pratique commerciale trompeuse.
+   * À false, le badge et toute mention RGE disparaissent du site.
    */
   rge: {
-    certified: true,
+    certified: false,
     organisme: "",
     numero: "",
     /** ex: ["QualiPAC", "Qualibat 7131 — Isolation thermique par l'extérieur"] */
@@ -51,7 +52,7 @@ export const siteConfig = {
    */
   mainCity: "Cholet",
   /** Villes / départements desservis (ex: ["Lyon", "Villeurbanne", "Rhône (69)"]) */
-  areaServed: ["Cholet", "Grand Ouest"] as string[],
+  areaServed: ["Cholet", "Maine-et-Loire (49)", "Loire-Atlantique (44)", "Vendée (85)", "Deux-Sèvres (79)"] as string[],
   /** Coordonnées GPS de l'entreprise (clic droit sur Google Maps) — ex: { latitude: 47.47, longitude: -0.55 } */
   geo: null as { latitude: number; longitude: number } | null,
   /** Lien de la fiche Google Business Profile (« Partager » → copier le lien) */
@@ -59,7 +60,7 @@ export const siteConfig = {
   /** Année de création, ex: "2019" */
   foundingDate: "2026-02-02",
   contact: {
-    email: "",
+    email: "contact.artizenhabitat@gmail.com",
     /** Affiché tel quel ; converti en +33 pour les données structurées */
     phone: "07 66 90 48 26",
     address: {
@@ -85,6 +86,18 @@ export const siteConfig = {
     publisher: "Adrien Aivand Assadi, Président", // directeur de la publication
     host: "Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Chypre",
   },
+  /**
+   * Financement des travaux (crédit affecté). Les mentions légales du crédit sont
+   * affichées sur /financement et dans les mentions légales.
+   */
+  financing: {
+    lender: "Franfinance",
+    maxMonths: 180,
+    /** N° ORIAS du prêteur, tel qu'indiqué par l'entreprise */
+    orias: "07 008 346",
+    /** N° ORIAS d'Artizen Habitat en tant qu'intermédiaire (à renseigner : obligatoire) */
+    intermediaryOrias: "",
+  },
   social: {
     twitter: "", // ex: "@artizenhabitat"
     sameAs: [] as string[], // URLs Facebook, Instagram, LinkedIn, Google Business…
@@ -94,7 +107,8 @@ export const siteConfig = {
 export const mainNav = [
   { href: "/", label: "Accueil" },
   { href: "/services", label: "Nos services" },
-  { href: "/aides-et-rge", label: "Aides & RGE" },
+  { href: "/aides", label: "Aides" },
+  { href: "/financement", label: "Financement" },
   { href: "/blog", label: "Conseils" },
   { href: "/contact", label: "Contact" },
 ] as const;

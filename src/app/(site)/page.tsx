@@ -6,7 +6,7 @@ import { Faq } from "@/components/site/Faq";
 import { GoogleReviews } from "@/components/site/GoogleReviews";
 import { ArrowRight } from "@/components/site/Icons";
 import { PostCard } from "@/components/site/PostCard";
-import { RgeBadge } from "@/components/site/RgeBadge";
+import { CreditNotice } from "@/components/site/CreditNotice";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { energyServices, interiorServices } from "@/config/services";
 import { siteConfig, withCity } from "@/config/site";
@@ -17,8 +17,8 @@ export const revalidate = 3600;
 
 export const metadata = pageMetadata({
   title: siteConfig.mainCity
-    ? `Pompe à chaleur & isolation RGE à ${siteConfig.mainCity} | ${siteConfig.name}`
-    : `Pompe à chaleur, isolation, façade RGE | ${siteConfig.name}`,
+    ? `Pompe à chaleur & isolation à ${siteConfig.mainCity} | ${siteConfig.name}`
+    : `Pompe à chaleur, isolation, façade | ${siteConfig.name}`,
   description: siteConfig.description,
   path: "/",
   absoluteTitle: true,
@@ -30,14 +30,18 @@ const aides = ["MaPrimeRénov'", "Primes CEE", "Éco-prêt à taux zéro", "TVA 
 const steps = [
   { title: "Visite & diagnostic", text: "Nous étudions votre logement, votre chauffage actuel et votre isolation pour cibler les travaux vraiment utiles." },
   { title: "Étude, devis & aides", text: "Vous recevez un devis détaillé et la liste des aides auxquelles votre projet peut ouvrir droit." },
-  { title: "Travaux RGE", text: "Nos équipes réalisent l'installation ou l'isolation dans les règles de l'art, chantier protégé et nettoyé." },
+  { title: "Travaux", text: "Nos équipes réalisent l'installation ou l'isolation dans les règles de l'art, chantier protégé et nettoyé." },
   { title: "Mise en service & suivi", text: "Réglages, explications, documents pour vos aides, puis entretien si vous le souhaitez." },
 ];
 
 const faq = [
   {
-    q: "Êtes-vous une entreprise certifiée RGE ?",
-    a: "Oui. Artizen Habitat est certifiée RGE (Reconnu Garant de l'Environnement), ce qui permet à nos clients de prétendre aux aides publiques à la rénovation énergétique, sous conditions.",
+    q: "Proposez-vous un financement ?",
+    a: `Oui. Vous pouvez financer vos travaux en mensualités, jusqu'à ${siteConfig.financing.maxMonths} mois avec ${siteConfig.financing.lender}, sous réserve d'acceptation de votre dossier. Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.`,
+  },
+  {
+    q: "Dans quels secteurs intervenez-vous ?",
+    a: "Nous sommes basés à Cholet et intervenons en Maine-et-Loire (49), Loire-Atlantique (44), Vendée (85) et Deux-Sèvres (79).",
   },
   {
     q: "Par quels travaux commencer ?",
@@ -70,20 +74,19 @@ export default async function HomePage() {
         <div className="absolute inset-0 -z-10 bg-black/55 sm:bg-transparent sm:bg-gradient-to-r sm:from-black/85 sm:via-black/55 sm:to-black/5" aria-hidden />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-black/60 to-transparent" aria-hidden />
         <div className="container-site pt-20 pb-14 sm:pb-20">
-          <RgeBadge tone="light" />
-          <h1 className="mt-8 max-w-3xl text-[2.6rem] leading-[1.02] font-semibold text-balance text-white sm:text-7xl">
+          <h1 className="max-w-3xl text-[2.6rem] leading-[1.02] font-semibold text-balance text-white sm:text-7xl">
             {withCity("Pompe à chaleur, isolation, façade")}.
           </h1>
           <p className="mt-7 max-w-xl text-lg text-pretty text-white/85 sm:text-xl">
-            Réduisez durablement vos factures d&apos;énergie avec une entreprise <strong className="font-semibold text-white">certifiée RGE</strong>
-            {siteConfig.mainCity ? <>, basée à {siteConfig.mainCity} et présente dans tout le Grand Ouest</> : null}.
+            Réduisez durablement vos factures d&apos;énergie avec une entreprise
+            {siteConfig.mainCity ? <> basée à {siteConfig.mainCity}, présente en Maine-et-Loire, Loire-Atlantique, Vendée et Deux-Sèvres</> : " de confiance"}.
             Vos travaux peuvent être financés en partie par les aides de l&apos;État.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <Link href="/contact" className="btn-gold">
               Étude & devis gratuits <ArrowRight className="size-4" />
             </Link>
-            <Link href="/aides-et-rge" className="btn-outline-light">Quelles aides pour mon projet ?</Link>
+            <Link href="/aides" className="btn-outline-light">Quelles aides pour mon projet ?</Link>
           </div>
         </div>
       </section>
@@ -92,7 +95,7 @@ export default async function HomePage() {
       <section aria-label="Nos atouts" className="border-b border-line bg-white">
         <ul className="container-site grid sm:grid-cols-2 lg:grid-cols-4">
           {[
-            ["Certifié RGE", "Reconnu Garant de l'Environnement"],
+            ["Financement", `jusqu'à ${siteConfig.financing.maxMonths} mois, sous réserve d'acceptation`],
             ["Aides de l'État", "MaPrimeRénov', CEE… sous conditions"],
             ["Étude & devis", "gratuits et sans engagement"],
             ["Interlocuteur unique", "de la visite à la mise en service"],
@@ -114,7 +117,7 @@ export default async function HomePage() {
                 index="01"
                 eyebrow="Rénovation énergétique"
                 title="Nos solutions pour consommer moins."
-                intro="Cinq expertises complémentaires, réalisées par une entreprise RGE, pour un logement plus économe et plus confortable."
+                intro="Cinq expertises complémentaires pour un logement plus économe et plus confortable."
               />
             </div>
             <Link href="/services" className="link-arrow shrink-0 self-start text-ink hover:text-gold-700 md:self-auto">
@@ -152,31 +155,30 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* RGE & AIDES */}
+      {/* AIDES & FINANCEMENT */}
       <section className="bg-ink py-24 text-white sm:py-32">
         <div className="container-site grid items-center gap-16 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <SectionHeading
               dark
               index="02"
-              eyebrow="Certification RGE"
-              title="Une entreprise RGE, c'est la condition pour être aidé."
+              eyebrow="Aides & financement"
+              title="Des travaux aidés, et financés en mensualités."
             />
             <p className="mt-8 text-lg text-white/70">
-              MaPrimeRénov&apos;, primes CEE, éco-prêt à taux zéro : la plupart des aides publiques exigent que les
-              travaux soient réalisés par un professionnel certifié RGE. Avec Artizen Habitat, votre projet remplit
-              cette condition, et nous vous indiquons dès le devis les aides envisageables.
+              MaPrimeRénov&apos;, primes CEE, éco-prêt à taux zéro : nous vous indiquons dès le devis les aides
+              envisageables pour votre projet. Pour le reste à charge, vous pouvez étaler le paiement jusqu&apos;à{" "}
+              {siteConfig.financing.maxMonths} mois avec {siteConfig.financing.lender}.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <Link href="/aides-et-rge" className="btn-gold">
+              <Link href="/aides" className="btn-gold">
                 Les aides en détail <ArrowRight className="size-4" />
               </Link>
-              <Link href="/contact" className="btn-outline-light">Estimer mes aides</Link>
+              <Link href="/financement" className="btn-outline-light">Le financement</Link>
             </div>
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
-            <RgeBadge tone="light" />
-            <ul className="mt-10 border-t border-white/20">
+            <ul className="border-t border-white/20">
               {aides.map((a) => (
                 <li key={a} className="flex items-center justify-between border-b border-white/20 py-5">
                   <span className="font-display text-2xl font-semibold">{a}</span>
@@ -184,6 +186,7 @@ export default async function HomePage() {
                 </li>
               ))}
             </ul>
+            <CreditNotice tone="light" className="mt-8" />
           </div>
         </div>
       </section>

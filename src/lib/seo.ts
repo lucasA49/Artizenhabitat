@@ -139,7 +139,13 @@ export function organizationJsonLd() {
       ? { openingHoursSpecification: openingHoursSpecification(contact.openingHoursSpec) }
       : {}),
     ...(siteConfig.areaServed.length
-      ? { areaServed: siteConfig.areaServed.map((name) => ({ "@type": "Place", name })) }
+      ? {
+          areaServed: siteConfig.areaServed.map((name) =>
+            /\(\d{2,3}\)$/.test(name)
+              ? { "@type": "AdministrativeArea", name: name.replace(/\s*\(\d+\)$/, "") }
+              : { "@type": "City", name },
+          ),
+        }
       : { areaServed: { "@type": "Country", name: "France" } }),
     ...(legal.siret ? { taxID: legal.siret.replace(/\s/g, "") } : {}),
     ...(legal.vat ? { vatID: legal.vat } : {}),

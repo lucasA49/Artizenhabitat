@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { energyServices } from "@/config/services";
-import { RgeBadge } from "./RgeBadge";
 import { mainNav, siteConfig } from "@/config/site";
 import logo from "../../../public/logo-artizen.png";
 
@@ -14,13 +13,17 @@ export function Footer() {
         <div className="lg:col-span-4">
           <Image src={logo} alt={siteConfig.name} className="mask-edges -ml-4 h-auto w-56" />
           <p className="mt-6 max-w-sm text-sm leading-relaxed">
-            Pompe à chaleur, climatisation, isolation et façade. Une entreprise certifiée RGE et un interlocuteur
-            unique, de l&apos;étude à la mise en service.
-            {siteConfig.mainCity && <> Basée à {siteConfig.mainCity}, nous intervenons dans tout le Grand Ouest.</>}
+            Pompe à chaleur, climatisation, isolation et façade. Un interlocuteur unique, de l&apos;étude à la mise
+            en service.
+            {siteConfig.mainCity && (
+              <> Basée à {siteConfig.mainCity}, nous intervenons en Maine-et-Loire, Loire-Atlantique, Vendée et Deux-Sèvres.</>
+            )}
           </p>
-          <div className="mt-8">
-            <RgeBadge tone="light" size="sm" />
-          </div>
+          <p className="mt-6 text-sm">
+            <Link href="/financement" className="font-semibold text-white hover:text-gold-300">
+              Financement jusqu&apos;à {siteConfig.financing.maxMonths} mois
+            </Link>
+          </p>
         </div>
 
         <div className="lg:col-span-3">

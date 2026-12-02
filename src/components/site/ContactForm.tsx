@@ -70,7 +70,7 @@ export function ContactForm() {
         <label htmlFor="service" className="label">Type de projet</label>
         <select id="service" name="service" ref={serviceRef} defaultValue="" className="field">
           <option value="">Sélectionnez…</option>
-          <optgroup label="Rénovation énergétique (RGE)">
+          <optgroup label="Rénovation énergétique">
             {energyServices.map((s) => (
               <option key={s.slug} value={s.title}>{s.title}</option>
             ))}

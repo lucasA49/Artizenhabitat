@@ -11,7 +11,7 @@ export const revalidate = 3600;
 export const metadata = pageMetadata({
   title: "Conseils rénovation énergétique",
   description:
-    "Guides pratiques sur la pompe à chaleur, l'isolation, la façade et les aides (MaPrimeRénov', CEE) : les conseils d'Artizen Habitat, entreprise RGE, pour bien rénover.",
+    "Guides pratiques sur la pompe à chaleur, l'isolation, la façade et les aides (MaPrimeRénov', CEE) : les conseils d'Artizen Habitat pour bien rénover.",
   path: "/blog",
 });
 
