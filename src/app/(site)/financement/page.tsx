@@ -8,14 +8,15 @@ import { ArrowRight } from "@/components/site/Icons";
 import { PageHero } from "@/components/site/PageHero";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { services } from "@/config/services";
-import { siteConfig } from "@/config/site";
+import { financingUpTo, siteConfig } from "@/config/site";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 
-const { lender, maxMonths } = siteConfig.financing;
+const { lender } = siteConfig.financing;
+const upTo = financingUpTo();
 
 export const metadata = pageMetadata({
   title: "Financement de vos travaux",
-  description: `Financez votre pompe à chaleur, votre isolation ou votre façade en plusieurs mensualités, jusqu'à ${maxMonths} mois avec ${lender}. Sous réserve d'acceptation du dossier.`,
+  description: `Financez votre pompe à chaleur, votre isolation ou votre façade en plusieurs mensualités${upTo ? `, ${upTo},` : ""} avec ${lender}. Sous réserve d'acceptation du dossier.`,
   path: "/financement",
 });
 
@@ -26,7 +27,7 @@ const steps = [
   },
   {
     title: "Simulation de mensualités",
-    text: `Nous étudions avec vous une durée de remboursement adaptée à votre budget, jusqu'à ${maxMonths} mois.`,
+    text: `Nous étudions avec vous une durée de remboursement adaptée à votre budget${upTo ? `, ${upTo}` : ""}.`,
   },
   {
     title: "Étude du dossier",
@@ -39,7 +40,7 @@ const steps = [
 ];
 
 const points = [
-  { name: `Jusqu'à ${maxMonths} mois`, text: "Des mensualités étalées pour préserver votre budget." },
+  { name: upTo ? upTo.charAt(0).toUpperCase() + upTo.slice(1) : "En mensualités", text: "Un paiement étalé pour préserver votre budget." },
   { name: "Crédit affecté", text: "Le prêt et le contrat de travaux sont liés : l'un ne va pas sans l'autre." },
   { name: "Un seul interlocuteur", text: "Nous montons le dossier avec vous, en même temps que le devis." },
   { name: "TVA à taux réduit", text: "Les travaux d'amélioration énergétique d'un logement de plus de 2 ans peuvent bénéficier d'une TVA à 5,5 %, sous conditions." },
@@ -52,7 +53,7 @@ const faq = [
   },
   {
     q: `Sur quelle durée puis-je rembourser ?`,
-    a: `La durée est choisie avec vous selon le montant des travaux et votre budget, jusqu'à ${maxMonths} mois, sous réserve d'acceptation de votre dossier par ${lender}.`,
+    a: `La durée est choisie avec vous selon le montant des travaux et votre budget${upTo ? `, ${upTo},` : ","} sous réserve d'acceptation de votre dossier par ${lender}.`,
   },
   {
     q: "Qu'est-ce qu'un crédit affecté ?",
@@ -69,7 +70,7 @@ export default function FinancementPage() {
     <>
       <PageHero
         eyebrow="Financement"
-        title={`Financez vos travaux jusqu'à ${maxMonths} mois.`}
+        title={upTo ? `Financez vos travaux ${upTo}.` : "Financez vos travaux en mensualités."}
         intro={`Pompe à chaleur, isolation, façade : étalez le coût de votre projet en mensualités avec notre partenaire ${lender}, sous réserve d'acceptation de votre dossier.`}
         image="/images/facade-finie.jpg"
         breadcrumbs={[{ name: "Financement", path: "/financement" }]}

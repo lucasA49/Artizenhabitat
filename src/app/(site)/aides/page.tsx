@@ -8,7 +8,7 @@ import { ArrowRight } from "@/components/site/Icons";
 import { PageHero } from "@/components/site/PageHero";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { energyServices } from "@/config/services";
-import { siteConfig } from "@/config/site";
+import { financingUpTo, siteConfig } from "@/config/site";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -44,7 +44,7 @@ const faq = [
   },
   {
     q: "Peut-on combiner les aides et un financement ?",
-    a: `Oui. Les aides réduisent le coût de vos travaux, et le reste à charge peut être financé en mensualités, jusqu'à ${siteConfig.financing.maxMonths} mois avec ${siteConfig.financing.lender}, sous réserve d'acceptation du dossier.`,
+    a: `Oui. Les aides réduisent le coût de vos travaux, et le reste à charge peut être financé en mensualités${financingUpTo() ? `, ${financingUpTo()},` : ""} avec ${siteConfig.financing.lender}, sous réserve d'acceptation du dossier.`,
   },
   {
     q: "Les aides sont-elles cumulables ?",
@@ -73,8 +73,8 @@ export default function AidesPage() {
               peuvent ouvrir droit, selon vos revenus et votre logement.
             </p>
             <p>
-              Pour le reste à charge, vous pouvez étaler le paiement de vos travaux jusqu&apos;à{" "}
-              {siteConfig.financing.maxMonths} mois avec notre partenaire {siteConfig.financing.lender}, sous réserve
+              Pour le reste à charge, vous pouvez étaler le paiement de vos travaux en mensualités
+              {financingUpTo() ? `, ${financingUpTo()},` : ""} avec notre partenaire {siteConfig.financing.lender}, sous réserve
               d&apos;acceptation de votre dossier.
             </p>
           </div>

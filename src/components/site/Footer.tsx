@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { energyServices } from "@/config/services";
-import { mainNav, siteConfig } from "@/config/site";
+import { financingUpTo, mainNav, siteConfig } from "@/config/site";
 import logo from "../../../public/logo-artizen.png";
 
 export function Footer() {
@@ -21,7 +21,7 @@ export function Footer() {
           </p>
           <p className="mt-6 text-sm">
             <Link href="/financement" className="font-semibold text-white hover:text-gold-300">
-              Financement jusqu&apos;à {siteConfig.financing.maxMonths} mois
+              Financement {financingUpTo() || "en mensualités"}
             </Link>
           </p>
         </div>

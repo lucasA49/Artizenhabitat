@@ -9,7 +9,7 @@ import { PostCard } from "@/components/site/PostCard";
 import { CreditNotice } from "@/components/site/CreditNotice";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { energyServices, interiorServices } from "@/config/services";
-import { siteConfig, withCity } from "@/config/site";
+import { financingUpTo, siteConfig, withCity } from "@/config/site";
 import { getPublishedPosts } from "@/lib/posts";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -37,7 +37,7 @@ const steps = [
 const faq = [
   {
     q: "Proposez-vous un financement ?",
-    a: `Oui. Vous pouvez financer vos travaux en mensualités, jusqu'à ${siteConfig.financing.maxMonths} mois avec ${siteConfig.financing.lender}, sous réserve d'acceptation de votre dossier. Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.`,
+    a: `Oui. Vous pouvez financer vos travaux en mensualités${financingUpTo() ? `, ${financingUpTo()},` : ""} avec ${siteConfig.financing.lender}, sous réserve d'acceptation de votre dossier. Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.`,
   },
   {
     q: "Dans quels secteurs intervenez-vous ?",
@@ -95,7 +95,7 @@ export default async function HomePage() {
       <section aria-label="Nos atouts" className="border-b border-line bg-white">
         <ul className="container-site grid sm:grid-cols-2 lg:grid-cols-4">
           {[
-            ["Financement", `jusqu'à ${siteConfig.financing.maxMonths} mois, sous réserve d'acceptation`],
+            ["Financement", `${financingUpTo() || "en mensualités"}, sous réserve d'acceptation`],
             ["Aides de l'État", "MaPrimeRénov', CEE… sous conditions"],
             ["Étude & devis", "gratuits et sans engagement"],
             ["Interlocuteur unique", "de la visite à la mise en service"],
@@ -167,8 +167,8 @@ export default async function HomePage() {
             />
             <p className="mt-8 text-lg text-white/70">
               MaPrimeRénov&apos;, primes CEE, éco-prêt à taux zéro : nous vous indiquons dès le devis les aides
-              envisageables pour votre projet. Pour le reste à charge, vous pouvez étaler le paiement jusqu&apos;à{" "}
-              {siteConfig.financing.maxMonths} mois avec {siteConfig.financing.lender}.
+              envisageables pour votre projet. Pour le reste à charge, vous pouvez étaler le paiement en
+              mensualités{financingUpTo() ? `, ${financingUpTo()},` : ""} avec {siteConfig.financing.lender}.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Link href="/aides" className="btn-gold">

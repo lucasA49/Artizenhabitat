@@ -9,7 +9,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { CreditNotice } from "@/components/site/CreditNotice";
 import { ServiceCard } from "@/components/site/ServiceCard";
 import { getService, services } from "@/config/services";
-import { absoluteUrl, siteConfig, withCity } from "@/config/site";
+import { absoluteUrl, financingUpTo, siteConfig, withCity } from "@/config/site";
 import { faqJsonLd, ORG_ID, pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -103,7 +103,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
           <div className="mt-6 border border-line bg-white p-8 sm:p-10">
             <p className="eyebrow text-gold-700">Financement</p>
-            <h2 className="mt-4 text-3xl font-semibold">Payez en mensualités, jusqu&apos;à {siteConfig.financing.maxMonths} mois</h2>
+            <h2 className="mt-4 text-3xl font-semibold">Payez en mensualités{financingUpTo() ? `, ${financingUpTo()}` : ""}</h2>
             <p className="mt-4 text-ink-600">
               Votre projet de {service.title.toLowerCase()} peut être financé avec notre partenaire{" "}
               {siteConfig.financing.lender}, sous réserve d&apos;acceptation de votre dossier.

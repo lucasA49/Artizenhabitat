@@ -42,7 +42,7 @@ export const services: Service[] = [
     metaTitle: "Installation de pompe à chaleur",
     h1: "Installation de pompe à chaleur",
     metaDescription:
-      "Installation de pompe à chaleur air/eau et air/air : étude, dimensionnement, pose et mise en service. Aides possibles, financement jusqu'à 180 mois.",
+      "Installation de pompe à chaleur air/eau et air/air : étude, dimensionnement, pose et mise en service. Aides possibles, financement en mensualités.",
     icon: "pump",
     image: "/images/service-pompe-a-chaleur.jpg",
     excerpt:

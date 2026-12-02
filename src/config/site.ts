@@ -11,7 +11,7 @@ export const siteConfig = {
   shortName: "Artizen",
   tagline: "Rénovation & Aménagement",
   description:
-    "Artizen Habitat à Cholet (49, 44, 85, 79) : pompe à chaleur, climatisation, isolation, ITE et ravalement de façade. Devis gratuit, financement jusqu'à 180 mois.",
+    "Artizen Habitat à Cholet (49, 44, 85, 79) : pompe à chaleur, climatisation, isolation, ITE et ravalement de façade. Devis gratuit, financement en mensualités.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
   locale: "fr_FR",
   language: "fr",
@@ -92,7 +92,11 @@ export const siteConfig = {
    */
   financing: {
     lender: "Franfinance",
-    maxMonths: 180,
+    /**
+     * Durée maximale affichée (ex: 180). ⚠️ Afficher un chiffre impose un exemple représentatif
+     * du crédit (montant, TAEG, mensualités, coût total) : laisser à null tant qu'il n'est pas fourni.
+     */
+    maxMonths: null as number | null,
     /** N° ORIAS du prêteur, tel qu'indiqué par l'entreprise */
     orias: "07 008 346",
     /** N° ORIAS d'Artizen Habitat en tant qu'intermédiaire (à renseigner : obligatoire) */
@@ -125,6 +129,12 @@ export function withCity(text: string, maxLength = Infinity) {
 export function internationalPhone(phone = siteConfig.contact.phone) {
   const digits = phone.replace(/[^\d+]/g, "");
   return digits.startsWith("0") ? `+33${digits.slice(1)}` : digits;
+}
+
+/** « jusqu'à 180 mois » si une durée est configurée, sinon "" */
+export function financingUpTo() {
+  const m = siteConfig.financing.maxMonths;
+  return m ? `jusqu'à ${m} mois` : "";
 }
 
 export function absoluteUrl(path = "/") {
