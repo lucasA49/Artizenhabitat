@@ -108,6 +108,9 @@ export default async function HomePage() {
         </ul>
       </section>
 
+      {/* AVIS GOOGLE */}
+      <GoogleReviews />
+
       {/* SERVICES ÉNERGIE */}
       <section className="py-24 sm:py-32" aria-labelledby="services-titre">
         <div className="container-site">
@@ -211,9 +214,6 @@ export default async function HomePage() {
           ))}
         </ol>
       </section>
-
-      {/* AVIS GOOGLE */}
-      <GoogleReviews />
 
       {/* TRAVAUX INTÉRIEURS */}
       {interiorServices.length > 0 && (

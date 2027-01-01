@@ -17,7 +17,7 @@ export async function GoogleReviews({ className = "" }: { className?: string }) 
   const rating = data.rating.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
   return (
-    <section className={`border-t border-line bg-white py-12 sm:py-14 ${className}`} aria-labelledby="avis-titre">
+    <section className={`border-b border-line bg-white py-12 sm:py-14 ${className}`} aria-labelledby="avis-titre">
       <div className="container-site">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <h2 id="avis-titre" className="text-2xl font-semibold">Ils nous ont fait confiance</h2>
