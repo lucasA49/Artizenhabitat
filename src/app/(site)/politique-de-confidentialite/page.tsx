@@ -44,8 +44,13 @@ export default function PrivacyPage() {
         </p>
         <h2>Cookies</h2>
         <p>
-          Ce site n&apos;utilise pas de cookies publicitaires ni de traceurs tiers. Seul un cookie technique est
+          Ce site ne dépose pas de cookies publicitaires ni de traceurs tiers sans action de votre part. Seul un cookie technique est
           utilisé pour l&apos;espace d&apos;administration.
+        </p>
+        <p>
+          Sur la page d&apos;accueil, la carte Google ne se charge que si vous cliquez sur « Afficher la carte Google ».
+          Google peut alors déposer des cookies et recevoir votre adresse IP, selon ses{" "}
+          <a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener noreferrer">règles de confidentialité</a>.
         </p>
       </div>
     </>

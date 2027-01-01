@@ -57,6 +57,8 @@ export const siteConfig = {
   geo: null as { latitude: number; longitude: number } | null,
   /** Lien de la fiche Google Business Profile (« Partager » → copier le lien) */
   googleBusinessUrl: "https://share.google/VyFC0dfElsoyYr3q6",
+  /** Carte Google intégrée de la fiche (sans clé) : note et nombre d'avis à jour */
+  googleMapsEmbedUrl: "https://www.google.com/maps?cid=11157062767643101170&hl=fr&output=embed",
   /** Année de création, ex: "2019" */
   foundingDate: "2026-02-02",
   contact: {

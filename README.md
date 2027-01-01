@@ -18,6 +18,7 @@ npm run dev                    # http://localhost:3000  —  admin : /admin
 |---|---|
 | Nom, description, téléphone, e-mail, adresse, **villes desservies**, réseaux | `src/config/site.ts` |
 | Contenu des pages services (textes, prestations, FAQ) | `src/config/services.ts` |
+| Avis Google de l'accueil (recopiés mot pour mot) | `src/config/reviews.ts` |
 | Couleurs / typographies de la charte | `src/app/globals.css` (`@theme`) |
 | Articles de blog | Panel admin `/admin/articles` |
 | Demandes de devis reçues | Panel admin `/admin/messages` |
