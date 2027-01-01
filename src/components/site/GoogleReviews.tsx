@@ -1,4 +1,6 @@
 import { getGoogleReviews } from "@/lib/google-reviews";
+import { siteConfig } from "@/config/site";
+import { GoogleMapCard } from "./GoogleMapCard";
 import { ArrowRight } from "./Icons";
 import { SectionHeading } from "./SectionHeading";
 
@@ -37,7 +39,7 @@ function initials(name: string) {
 
 /**
  * Section « Avis Google » : note moyenne, nombre d'avis et derniers avis.
- * Ne s'affiche pas tant que GOOGLE_PLACES_API_KEY n'est pas configurée.
+ * Source : API Google si GOOGLE_PLACES_API_KEY est configurée, sinon src/config/reviews.ts.
  *
  * Pas de balisage AggregateRating en JSON-LD : Google interdit d'afficher en étoiles
  * dans ses résultats des avis provenant d'un autre site (dont Google Maps).
@@ -64,18 +66,19 @@ export async function GoogleReviews({ className = "" }: { className?: string }) 
             </div>
             <p className="mt-2 text-sm text-ink-600">
               {data.count} avis sur <span className="font-semibold text-ink">Google</span>
+              {data.checkedOn && ` au ${data.checkedOn}`}
             </p>
           </div>
         </div>
 
         {data.reviews.length > 0 && (
-          <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-14 gap-6 md:columns-2 lg:columns-3">
             {data.reviews.map((r) => (
-              <li key={`${r.author}-${r.publishTime}`} className="flex flex-col border border-line bg-cream p-7">
+              <li key={`${r.author}-${r.publishTime}`} className="mb-6 flex break-inside-avoid flex-col border border-line bg-cream p-7">
                 <div className="text-gold-500">
                   <Stars rating={r.rating} />
                 </div>
-                <blockquote className="mt-5 line-clamp-[8] flex-1 text-ink-700">« {r.text} »</blockquote>
+                <blockquote className="mt-5 whitespace-pre-line text-ink-700">«&nbsp;{r.text}&nbsp;»</blockquote>
                 <footer className="mt-6 flex items-center gap-3 border-t border-line pt-5">
                   <span
                     aria-hidden
@@ -100,13 +103,19 @@ export async function GoogleReviews({ className = "" }: { className?: string }) 
         )}
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-          <p className="text-xs text-taupe-500">Avis publiés sur Google Maps, affichés tels quels.</p>
+          <p className="text-xs text-taupe-500">Sélection d&apos;avis publiés sur Google, affichés tels quels.</p>
           {data.url && (
             <a href={data.url} target="_blank" rel="noopener noreferrer" className="link-arrow text-ink hover:text-gold-700">
               Voir tous les avis sur Google <ArrowRight className="size-4" />
             </a>
           )}
         </div>
+
+        {siteConfig.googleMapsEmbedUrl && (
+          <div className="mt-10">
+            <GoogleMapCard src={siteConfig.googleMapsEmbedUrl} title={`Fiche Google de ${siteConfig.name}`} />
+          </div>
+        )}
       </div>
     </section>
   );

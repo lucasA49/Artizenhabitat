@@ -7,7 +7,7 @@ const siteHost = new URL(siteUrl).host;
 
 /**
  * Content-Security-Policy : n'autorise que les ressources du site lui-même.
- * - Aucun script, iframe, formulaire ou image provenant d'un autre domaine.
+ * - Aucun script, formulaire ou image provenant d'un autre domaine ; seule iframe admise : la carte Google.
  * - 'unsafe-inline' pour les scripts est nécessaire au rendu statique de Next.js
  *   (sans nonce) ; tout le contenu dynamique est échappé par React.
  * - frame-ancestors 'none' : le site ne peut pas être intégré dans une iframe (clickjacking).
@@ -21,7 +21,7 @@ const csp = [
   `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
   "media-src 'self'",
   "object-src 'none'",
-  "frame-src 'none'",
+  "frame-src https://www.google.com",
   "worker-src 'self' blob:",
   "manifest-src 'self'",
   "base-uri 'self'",

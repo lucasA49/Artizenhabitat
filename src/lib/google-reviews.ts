@@ -1,4 +1,5 @@
 import "server-only";
+import { manualReviews } from "@/config/reviews";
 import { siteConfig } from "@/config/site";
 
 /**
@@ -12,7 +13,7 @@ import { siteConfig } from "@/config/site";
  * L'appel est fait côté serveur uniquement (la clé n'est jamais envoyée au navigateur)
  * et mis en cache 12 h : quelques dizaines d'appels par mois, dans le quota gratuit de Google.
  * Google renvoie au maximum 5 avis (les « plus pertinents »).
- * En cas d'absence de clé ou d'erreur, la fonction renvoie null et la section ne s'affiche pas.
+ * En cas d'absence de clé ou d'erreur, on affiche les avis recopiés dans src/config/reviews.ts.
  */
 
 const API = "https://places.googleapis.com/v1";
@@ -31,8 +32,22 @@ export type GoogleReviews = {
   rating: number;
   count: number;
   url?: string;
+  /** Date du relevé, uniquement pour les avis recopiés à la main */
+  checkedOn?: string;
   reviews: GoogleReview[];
 };
+
+function manual(): GoogleReviews | null {
+  const { rating, count, checkedOn, items } = manualReviews;
+  if (!items.length) return null;
+  return {
+    rating,
+    count,
+    checkedOn,
+    url: siteConfig.googleBusinessUrl || undefined,
+    reviews: items.map(({ date, ...r }) => ({ ...r, relativeTime: date })),
+  };
+}
 
 type PlaceResponse = {
   rating?: number;
@@ -79,16 +94,16 @@ async function findPlaceId(key: string) {
 
 export async function getGoogleReviews(): Promise<GoogleReviews | null> {
   const key = process.env.GOOGLE_PLACES_API_KEY;
-  if (!key) return null;
+  if (!key) return manual();
   try {
     const placeId = process.env.GOOGLE_PLACE_ID || (await findPlaceId(key));
-    if (!placeId) return null;
+    if (!placeId) return manual();
     const place = await googleFetch<PlaceResponse>(
       `/places/${encodeURIComponent(placeId)}?languageCode=fr&regionCode=FR`,
       { fieldMask: "rating,userRatingCount,googleMapsUri,reviews" },
       key,
     );
-    if (!place.rating || !place.userRatingCount) return null;
+    if (!place.rating || !place.userRatingCount) return manual();
     return {
       rating: place.rating,
       count: place.userRatingCount,
@@ -106,6 +121,6 @@ export async function getGoogleReviews(): Promise<GoogleReviews | null> {
     };
   } catch (error) {
     console.error("[avis google]", (error as Error).message);
-    return null;
+    return manual();
   }
 }

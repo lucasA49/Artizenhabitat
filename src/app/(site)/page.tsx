@@ -212,7 +212,7 @@ export default async function HomePage() {
         </ol>
       </section>
 
-      {/* AVIS GOOGLE (affiché seulement si GOOGLE_PLACES_API_KEY est configurée) */}
+      {/* AVIS GOOGLE */}
       <GoogleReviews />
 
       {/* TRAVAUX INTÉRIEURS */}
